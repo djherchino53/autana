@@ -21,7 +21,7 @@
             },
             {
                 "nombre": "El León",
-                "foto": "img/artistas/portada-el-leon.webp"
+                "foto": "img/artistas/whatsapp-image-2026-12-22-at-4-24-44-pm-1-125f1f.webp"
             }
         ]
     },
@@ -293,12 +293,40 @@
     "galeria": {
         "fotos": [
             {
+                "texto": "show",
+                "foto": "img/galeria/whatsapp-image-2026-12-22-at-1-57-12-pm-1-92717b.webp"
+            },
+            {
+                "texto": "leon",
+                "foto": "img/galeria/whatsapp-image-2026-12-22-at-4-24-44-pm-1-152704.webp"
+            },
+            {
                 "texto": "compartiendo en tarima",
                 "foto": "img/galeria/whatsapp-image-2026-12-22-at-1-44-49-pm-db2931.webp"
             },
             {
+                "texto": "show",
+                "foto": "img/galeria/descarga-133e6b.webp"
+            },
+            {
+                "texto": "WhatsApp Image 2026 12 22 at 12.02.03 PM",
+                "foto": "img/galeria/whatsapp-image-2026-12-22-at-12-02-03-pm-18b79e.webp"
+            },
+            {
+                "texto": "session",
+                "foto": "img/galeria/whatsapp-image-2026-12-22-at-4-44-pm-1-862992.webp"
+            },
+            {
+                "texto": "show",
+                "foto": "img/galeria/whatsapp-image-2026-12-22-at-1-48-13-pm-6472b7.webp"
+            },
+            {
                 "texto": "detras de tarima",
                 "foto": "img/galeria/whatsapp-image-2026-12-22-at-1-47-39-pm-2dd288.webp"
+            },
+            {
+                "texto": "deportivo",
+                "foto": "img/galeria/whatsapp-image-2026-at-4-24-45-pm-1-5d8362.webp"
             },
             {
                 "texto": "show en el cementerio de caracas",
@@ -314,39 +342,11 @@
             },
             {
                 "texto": "Entrevista en el set de Canal i",
-                "foto": "img/galeria/04.webp"
-            },
-            {
-                "texto": "Sesión de grabación en el estudio",
-                "foto": "img/galeria/05.webp"
-            },
-            {
-                "texto": "Entrevista en el set de Canal i",
-                "foto": "img/galeria/11.webp"
-            },
-            {
-                "texto": "Entrevista en el set de Canal i",
                 "foto": "img/galeria/22.webp"
-            },
-            {
-                "texto": "En la entrada de Canal i",
-                "foto": "img/galeria/23.webp"
             },
             {
                 "texto": "encuentro",
                 "foto": "img/galeria/29.webp"
-            },
-            {
-                "texto": "Con artistas y amigos de Autana Records",
-                "foto": "img/galeria/30.webp"
-            },
-            {
-                "texto": "Con artistas y amigos de Autana Records",
-                "foto": "img/galeria/33.webp"
-            },
-            {
-                "texto": "Con artistas y amigos de Autana Records",
-                "foto": "img/galeria/36.webp"
             },
             {
                 "texto": "Grupo reunido en el rodaje de Bam Bam",
@@ -509,7 +509,7 @@
             {
                 "nombre": "El León",
                 "texto": "Leonardo Bravo, cantautor venezolano de la productora Autana 1107 Records, C.A., es amigo de infancia y compañero de estudios de Hernán Abreu. Desde muy joven mostró interés por la música y participó en festivales y eventos culturales de su localidad, su escuela y su liceo.\nDesde que formó con Hernán el dúo DJHERCHINO & EL LEON ha sido uno de los intérpretes con más constancia y perseverancia de la agrupación.\nEs una persona muy alegre y activa, muy creativa a la hora de componer y de dar ideas en el estudio.",
-                "foto": "img/artistas/el-leon.webp",
+                "foto": "img/artistas/whatsapp-image-2026-12-22-at-4-24-44-pm-1-7f2d08.webp",
                 "temas": [
                     {
                         "titulo": "Nacimiento",
