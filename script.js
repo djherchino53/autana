@@ -151,6 +151,29 @@
     });
   }
 
+  /* ---------- Caras de la portada: se enciende la que está bajo el mouse o el dedo ---------- */
+  const caras = Array.from(document.querySelectorAll('.caras img'));
+  if (caras.length) {
+    const portada = document.getElementById('inicio');
+    const encender = function (e) {
+      const zona = caras[0].parentElement.getBoundingClientRect();
+      const distancia = function (img) {
+        const r = img.getBoundingClientRect();
+        return Math.abs(e.clientX - (r.left + r.width / 2));
+      };
+      const elegida = e.clientY > zona.bottom ? null : caras.reduce(function (a, b) { return distancia(b) < distancia(a) ? b : a; });
+      caras.forEach(function (img) { img.classList.toggle('cerca', img === elegida); });
+    };
+    const apagar = function () { caras.forEach(function (img) { img.classList.remove('cerca'); }); };
+    portada.addEventListener('pointermove', encender);
+    portada.addEventListener('pointerdown', encender);
+    portada.addEventListener('pointerleave', function (e) {
+      // En el celular se deja encendida un momento después de tocar
+      if (e.pointerType === 'mouse') apagar();
+      else setTimeout(apagar, 1800);
+    });
+  }
+
   /* ---------- Silueta del cerro: líneas que vibran como una cuerda ---------- */
   const lienzo = document.getElementById('cumbre');
   if (!lienzo) return;

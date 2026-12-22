@@ -45,9 +45,24 @@ main:focus { outline: none; }
 .menu-boton { display: none; }
 
 /* Inicio */
-.inicio { background: var(--negro); color: var(--plata); padding-bottom: clamp(3rem, 6vw, 5rem); }
+.inicio { position: relative; background: var(--negro); color: var(--plata); padding-bottom: clamp(3rem, 6vw, 5rem); }
 .cumbre { display: block; width: 100%; height: clamp(17rem, 56svh, 36rem); }
-.inicio-texto { display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem 4rem; align-items: end; }
+/* Caras en marca de agua: «screen» deja intactas las líneas del cerro */
+.caras {
+  position: absolute; inset: 0 0 auto; display: flex; justify-content: center; height: clamp(19rem, 66svh, 42rem);
+  overflow: hidden; mix-blend-mode: screen; pointer-events: none; animation: aparecer 2.4s ease-out;
+}
+.caras img {
+  flex: 0 1 34rem; min-width: 0; height: 100%; margin-inline: -1.5%; object-fit: cover; opacity: .3;
+  filter: grayscale(1) contrast(1.15); transition: filter .7s, translate .7s cubic-bezier(.2, .7, .2, 1);
+  animation: foco calc(var(--total) * 4s) ease-in-out calc(var(--turno) * 4s + 1s) infinite;
+  -webkit-mask-image: radial-gradient(closest-side, #000 45%, transparent); mask-image: radial-gradient(closest-side, #000 45%, transparent);
+}
+/* Un foco de tarima recorre las caras, una por turno; la que se señala recupera su color */
+.caras .cerca { filter: grayscale(0) contrast(1.1) brightness(1.7); translate: 0 -.6rem; }
+@keyframes foco { 0%, 45%, 100% { opacity: .3; scale: 1; } 20% { opacity: .68; scale: 1.06; } }
+@keyframes aparecer { from { opacity: 0; } }
+.inicio-texto { position: relative; display: grid; grid-template-columns: 3fr 2fr; gap: 1.5rem 4rem; align-items: end; }
 .inicio h1 { font-size: clamp(2.1rem, 1.1rem + 4.4vw, 4.75rem); line-height: .98; letter-spacing: -.025em; color: #fff; }
 .nombre { white-space: nowrap; }
 .inicio p { font-size: 1.25rem; line-height: 1.5; }
@@ -258,6 +273,8 @@ address span { width: 6rem; font-size: 1.0625rem; font-weight: 400; color: var(-
   .inicio-texto, .quienes, .servicios, .preguntas, .contacto-fila, .relato { grid-template-columns: 1fr; }
   .servicios { gap: 2rem; margin-top: 2rem; }
   .cumbre { height: clamp(14rem, 42svh, 24rem); }
+  .caras { height: auto; }
+  .caras img { flex: none; width: 54%; height: auto; margin-inline: -10%; aspect-ratio: 4 / 5; }
   .galeria { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
   .mixtape { grid-template-columns: 1fr 1fr; gap: 1rem; }
   .mixtape p { grid-column: 1 / -1; }
@@ -276,6 +293,9 @@ address span { width: 6rem; font-size: 1.0625rem; font-weight: 400; color: var(-
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
+  .caras, .caras img { animation: none; transition: none; }
+  .caras img { opacity: .36; }
+  .caras .cerca { translate: none; }
   .galeria img, .galeria a::after, a.video img, a.video::after { transition: none; }
   :is(.galeria a, a.video):is(:hover, :focus-visible) img, a.video:is(:hover, :focus-visible)::after { scale: 1; }
   .foto, .relato img, .integrantes img, .mixtape img, .canciones img, .tocar { transition: none; }

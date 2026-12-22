@@ -8,8 +8,22 @@
     },
     "inicio": {
         "marca": "Autana 1107 Records",
-        "frase": "produce música y eventos",
-        "texto": "Grabamos artistas, llevamos talento a tu evento y creamos fotos y videos musicales. Somos la casa de la Agrupación Autana."
+        "frase": "más que una compañía",
+        "texto": "Grabamos artistas, manejamos artistas, llevamos talento a tu evento.\nSomos la casa de la Agrupación Autana.",
+        "caras": [
+            {
+                "nombre": "Anthony",
+                "foto": "img/artistas/portada-anthony.webp"
+            },
+            {
+                "nombre": "DJHERCHINO",
+                "foto": "img/artistas/portada-djherchino.webp"
+            },
+            {
+                "nombre": "El León",
+                "foto": "img/artistas/portada-el-leon.webp"
+            }
+        ]
     },
     "quienes": {
         "entrada": "Autana 1107 Records, C.A. es una productora musical y de eventos de Ocumare del Tuy, en los Valles del Tuy.",

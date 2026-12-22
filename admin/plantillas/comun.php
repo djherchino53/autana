@@ -35,7 +35,7 @@ function encabezado(array $c, string $titulo, string $descripcion, string $base 
   <meta property="og:locale" content="es_VE">
   <meta property="og:title" content="<?= e($titulo) ?>">
   <meta property="og:description" content="<?= e($descripcion) ?>">
-  <link rel="icon"
+  <link rel="icon" href="img/icono.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/alegreya-sans-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>

@@ -22,6 +22,10 @@ return [
         'marca' => ['tipo' => 'texto', 'nombre' => 'Nombre', 'max' => 40],
         'frase' => ['tipo' => 'texto', 'nombre' => 'Frase que sigue al nombre', 'max' => 80, 'ayuda' => 'Se lee de corrido: «Autana 1107 Records produce música y eventos».'],
         'texto' => ['tipo' => 'parrafo', 'nombre' => 'Texto de presentación', 'max' => 400],
+        'caras' => ['tipo' => 'lista', 'nombre' => 'Caras de fondo', 'agregar' => 'Agregar cara', 'ayuda' => 'Se ven tenues, en blanco y negro, detrás del título. Quedan mejor entre 2 y 4.', 'campos' => [
+            'nombre' => ['tipo' => 'texto', 'nombre' => 'Artista'],
+            'foto'   => ['tipo' => 'imagen', 'nombre' => 'Primer plano de la cara', 'carpeta' => 'artistas', 'ancho' => 640, 'cuadrada' => true, 'ayuda' => 'Recórtala antes, con la cara en el centro. Si el fondo es oscuro, se integra mejor.'],
+        ]],
     ]],
     'quienes' => ['nombre' => 'Quiénes somos', 'campos' => [
         'entrada'    => ['tipo' => 'parrafo', 'nombre' => 'Frase destacada', 'max' => 300],

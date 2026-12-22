@@ -11,6 +11,13 @@ encabezado($c, $c['general']['titulo'], $c['general']['descripcion']);
   <main id="contenido" tabindex="-1">
     <section id="inicio" class="inicio">
       <canvas id="cumbre" class="cumbre" aria-hidden="true"></canvas>
+<?php if (!empty($inicio['caras'])): ?>
+      <div class="caras" aria-hidden="true" style="--total: <?= count($inicio['caras']) ?>">
+<?php foreach (array_values($inicio['caras']) as $i => $x): ?>
+        <img src="<?= e($x['foto']) ?>" alt="" <?= medidas($x['foto']) ?> style="--turno: <?= $i ?>">
+<?php endforeach ?>
+      </div>
+<?php endif ?>
       <div class="ancho inicio-texto">
         <h1><span class="nombre"><?= e($inicio['marca']) ?></span> <?= e($inicio['frase']) ?></h1>
         <div>

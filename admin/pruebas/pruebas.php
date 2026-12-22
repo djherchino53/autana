@@ -157,6 +157,17 @@ $c['musica']['canciones'] = $c['musica']['colaboraciones'] = [];
 $html = generar_paginas($c)['index.html'];
 prueba('secciones vacías no salen ni en el menú', !preg_match('/#(musica|servicios|videos|shows|galeria|preguntas)"/', $html) && str_contains($html, '#contacto"'));
 
+foreach (generar_paginas($c) as $archivo => $html) {
+    prueba("$archivo: icono y tipografía bien enlazados", (bool) preg_match('~<link rel="icon" href="img/icono\.svg"[^<>]*>\s*<link rel="preload"[^<>]*>~', $html));
+}
+
+/* Caras de la portada */
+$c['inicio']['caras'] = [['nombre' => 'Ana', 'foto' => $ruta]];
+$html = generar_paginas($c)['index.html'];
+prueba('portada: muestra las caras como adorno', substr_count($html, 'class="caras" aria-hidden="true" style="--total: 1"') === 1 && str_contains($html, '<img src="' . $ruta . '" alt=""'));
+unset($c['inicio']['caras']);
+prueba('portada: sin caras, o con una copia antigua, no deja el bloque', !str_contains(generar_paginas($c)['index.html'], 'class="caras"'));
+
 /* Acceso */
 prueba('usuario: clave corta', isset(guardar_usuario('hernan', 'h@a.com', '123456789', '123456789')['clave']) && !leer_usuario());
 prueba('usuario: claves distintas', isset(guardar_usuario('hernan', 'h@a.com', '1234567890', '1234567891')['repetida']));
