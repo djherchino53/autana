@@ -20,6 +20,16 @@ Sitio web de la productora musical y de eventos, con un panel para actualizar su
 - **Diseño:** en `styles.css` y `admin/plantillas/`.
 - No edites a mano `index.html` ni `trayectoria.html`: el panel los vuelve a crear cada vez que se guarda.
 
+## Publicar
+
+Vercel publica la rama `master` cada vez que se sube un cambio. Solo sirve el sitio público: el panel (`admin/`) queda fuera, porque Vercel no guarda archivos. Edita en tu computadora con el panel y luego sube los cambios:
+
+```
+git add -A
+git commit -m "Describe el cambio"
+git push
+```
+
 ## Pruebas
 
 ```

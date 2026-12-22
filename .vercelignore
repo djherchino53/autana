@@ -1,0 +1,4 @@
+# El panel necesita PHP y guardar archivos: se usa en la computadora, no en Vercel
+/admin
+/README.md
+/.gitattributes
