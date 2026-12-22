@@ -47,7 +47,7 @@ function encabezado(array $c, string $titulo, string $descripcion, string $base 
   <header class="cabecera">
     <div class="ancho cabecera-fila">
       <a class="marca" href="<?= $base ?>#inicio">
-        <img src="logo.jpg" alt="<?= e($c['inicio']['marca']) ?>, ir al inicio" width="2000" height="1547">
+        <img src="logo.jpg" alt="<?= e(rtrim($c['inicio']['marca'], ' ,.')) ?>, ir al inicio" width="2000" height="1547">
       </a>
       <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav id="menu" class="menu" aria-label="Principal">

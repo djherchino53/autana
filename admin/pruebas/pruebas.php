@@ -161,6 +161,10 @@ foreach (generar_paginas($c) as $archivo => $html) {
     prueba("$archivo: icono y tipografía bien enlazados", (bool) preg_match('~<link rel="icon" href="img/icono\.svg"[^<>]*>\s*<link rel="preload"[^<>]*>~', $html));
 }
 
+$con_coma = $c;
+$con_coma['inicio']['marca'] = 'Autana Records,';
+prueba('logo: el nombre con coma no la repite', str_contains(generar_paginas($con_coma)['index.html'], 'alt="Autana Records, ir al inicio"'));
+
 /* Caras de la portada */
 $c['inicio']['caras'] = [['nombre' => 'Ana', 'foto' => $ruta]];
 $html = generar_paginas($c)['index.html'];
