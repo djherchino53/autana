@@ -229,7 +229,7 @@ encabezado($c, $c['general']['titulo'], $c['general']['descripcion']);
   <div class="reproductor" role="region" aria-label="Reproductor de música" hidden>
     <div class="ancho">
       <p class="reproductor-titulo" aria-live="polite"></p>
-      <audio controls preload="none"></audio>
+      <audio controls<?= DESCARGAS ? '' : ' controlslist="nodownload"' ?> preload="none"></audio>
       <button class="reproductor-cerrar" type="button">Cerrar</button>
     </div>
   </div>

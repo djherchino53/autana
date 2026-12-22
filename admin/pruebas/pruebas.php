@@ -165,6 +165,11 @@ $con_coma = $c;
 $con_coma['inicio']['marca'] = 'Autana Records,';
 prueba('logo: el nombre con coma no la repite', str_contains(generar_paginas($con_coma)['index.html'], 'alt="Autana Records, ir al inicio"'));
 
+$con_cancion = $c;
+$con_cancion['musica']['canciones'] = [['titulo' => 'Tema', 'credito' => '', 'audio' => $a, 'portada' => '']];
+$html = generar_paginas($con_cancion)['index.html'];
+prueba('música: se escucha, y la descarga depende de DESCARGAS', str_contains($html, 'data-audio="' . $a . '"') && preg_match('~<a [^>]*\bdownload\b~', $html) === (int) DESCARGAS && str_contains($html, 'nodownload') === !DESCARGAS);
+
 /* Caras de la portada */
 $c['inicio']['caras'] = [['nombre' => 'Ana', 'foto' => $ruta]];
 $html = generar_paginas($c)['index.html'];

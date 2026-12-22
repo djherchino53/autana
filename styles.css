@@ -92,9 +92,9 @@ h4 { margin: 0; color: var(--negro); font-size: 1.5rem; font-weight: 800; line-h
 .oscura { background: var(--negro); color: var(--plata); }
 .oscura h2, .oscura h3, .oscura h4 { color: #fff; }
 .oscura h2 + .subtitulo { margin-top: 2rem; }
-.canciones { display: grid; grid-template-columns: 1fr 1fr; gap: 0 clamp(2rem, 5vw, 4rem); margin: 0; padding: 0; list-style: none; }
+.canciones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(1.75rem, 3.5vw, 3rem); margin: 0; padding: 0; list-style: none; }
 .canciones li {
-  display: grid; grid-template-columns: 4rem 1fr auto auto; gap: 1rem; align-items: center;
+  display: grid; grid-template-columns: 4rem 1fr auto; grid-auto-flow: column; gap: 1rem; align-items: center;
   padding-block: .8rem; border-bottom: 1px solid var(--grafito);
 }
 .canciones img { width: 4rem; border-radius: .25rem; }
@@ -257,7 +257,7 @@ address span { width: 6rem; font-size: 1.0625rem; font-weight: 400; color: var(-
 
 @media (max-width: 62rem) {
   .servicios, .videos { grid-template-columns: 1fr 1fr; }
-  .canciones { grid-template-columns: 1fr; }
+  .canciones { grid-template-columns: 1fr 1fr; }
 
   /* Sin JavaScript el menú queda siempre visible */
   .menu { flex-wrap: wrap; gap: 0 1.5rem; }
@@ -276,6 +276,7 @@ address span { width: 6rem; font-size: 1.0625rem; font-weight: 400; color: var(-
   .caras { height: auto; }
   .caras img { flex: none; width: 54%; height: auto; margin-inline: -10%; aspect-ratio: 4 / 5; }
   .galeria { grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+  .canciones { grid-template-columns: 1fr; }
   .mixtape { grid-template-columns: 1fr 1fr; gap: 1rem; }
   .mixtape p { grid-column: 1 / -1; }
   .relato img { position: static; max-width: 18rem; }
@@ -286,7 +287,7 @@ address span { width: 6rem; font-size: 1.0625rem; font-weight: 400; color: var(-
 @media (max-width: 36rem) {
   .videos, .integrantes { grid-template-columns: 1fr; }
   .shows li, .promotores div { grid-template-columns: 1fr; }
-  .canciones li { grid-template-columns: 3.5rem 1fr auto; gap: .25rem .9rem; }
+  .canciones li { grid-template-columns: 3.5rem 1fr auto; grid-auto-flow: row; gap: .25rem .9rem; }
   .canciones img { width: 3.5rem; }
   .canciones a { grid-column: 2; padding-block: .2rem; }
 }

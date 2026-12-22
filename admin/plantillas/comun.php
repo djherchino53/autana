@@ -1,6 +1,9 @@
 <?php
 defined('RAIZ') || exit;
 
+// Descargas de canciones: cambia a true para volver a mostrar el enlace
+const DESCARGAS = false;
+
 /** Secciones que tienen contenido: solo esas salen en la página y en el menú. */
 function secciones_visibles(array $c): array
 {
@@ -75,7 +78,9 @@ function lista_canciones(array $canciones): void
             <img src="<?= e($portada) ?>" alt="" <?= medidas($portada) ?> loading="lazy">
             <div><h4><?= e($x['titulo']) ?></h4><?php if ($x['credito']): ?><p><?= e($x['credito']) ?></p><?php endif ?></div>
             <button class="tocar" type="button" data-audio="<?= e($x['audio']) ?>" data-titulo="<?= e($x['titulo']) ?>" aria-label="Escuchar <?= e($x['titulo']) ?>"></button>
+<?php if (DESCARGAS): ?>
             <a href="<?= e($x['audio']) ?>" download aria-label="Descargar <?= e($x['titulo']) ?>">Descargar</a>
+<?php endif ?>
           </li>
 <?php endforeach ?>
         </ul>
