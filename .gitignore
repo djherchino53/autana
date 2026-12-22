@@ -1,0 +1,11 @@
+# Acceso al panel, clave del correo y registros: solo en cada servidor
+/admin/datos/*
+!/admin/datos/.htaccess
+!/admin/datos/contenido.json
+
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+/.vscode
+/.idea
