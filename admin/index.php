@@ -72,7 +72,7 @@ if ($metodo_post) {
     // Si el envío supera el máximo del servidor, PHP descarta todo el formulario
     $demasiado = !$_POST && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0;
     if ($demasiado) {
-        $aviso = 'No se guardó nada: los archivos juntos pesan demasiado (máx. ' . peso_legible(bytes_ini(ini_get('post_max_size'))) . ' por vez). Súbelos en partes.';
+        $aviso = 'No se guardó nada: los archivos juntos pesan demasiado (máx. ' . peso_legible(limite_envio()) . ' por vez). Súbelos en partes.';
     } elseif (!hash_equals($_SESSION['ficha'], campo_post('ficha'))) {
         $aviso = 'La página estuvo abierta demasiado tiempo y no se guardó nada. Inténtalo de nuevo.';
     } else {
@@ -273,7 +273,7 @@ function dibujar_lista(array $campo, array $ruta, mixed $items, array $errores):
 <?php if (!empty($campo['subida_multiple'])): ?>
       <div class="campo">
         <label for="<?= $id ?>-nuevas">Agregar fotos</label>
-        <p class="ayuda" id="<?= $id ?>-nuevas-ayuda">Puedes elegir hasta <?= (int) ini_get('max_file_uploads') ?> a la vez, <?= peso_legible(bytes_ini(ini_get('post_max_size')) ?: limite_archivo()) ?> en total. JPG, PNG o WebP. Quedan al comienzo.</p>
+        <p class="ayuda" id="<?= $id ?>-nuevas-ayuda">Puedes elegir hasta <?= (int) ini_get('max_file_uploads') ?> a la vez, <?= limite_envio() ? peso_legible(limite_envio()) . ' en total' : 'sin límite de peso en total' ?>. JPG, PNG o WebP. Quedan al comienzo.</p>
         <input id="<?= $id ?>-nuevas" type="file" name="archivo[nuevas][]" multiple accept="image/jpeg,image/png,image/webp" aria-describedby="<?= $id ?>-nuevas-ayuda <?= $id ?>-error">
 <?php error_campo($id, $errores[$clave] ?? null) ?>
       </div>

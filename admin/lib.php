@@ -338,6 +338,12 @@ function bytes_ini(string $v): int
     };
 }
 
+/** Peso total de archivos que admite un guardado; deja 1 MB para los textos. 0 = sin límite. */
+function limite_envio(?string $ini = null): int
+{
+    return max(0, bytes_ini($ini ?? ini_get('post_max_size')) - 1048576);
+}
+
 /** Peso máximo de un archivo según la configuración del servidor. */
 function limite_archivo(): int
 {

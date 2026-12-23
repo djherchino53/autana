@@ -91,6 +91,8 @@ prueba('audio: sin etiqueta ID3 también vale', error_de(fn () => procesar_archi
 prueba('audio: otro formato se rechaza', str_contains(error_de(fn () => procesar_archivo($campo_audio, '', subida('a.mp3', 'RIFF....WAVE'))), 'no es un MP3'));
 prueba('límites de php.ini', bytes_ini('40M') === 41943040 && bytes_ini('2G') === 2147483648 && bytes_ini('512') === 512 && peso_legible(41943040) === '40 MB');
 
+prueba('límite por guardado: 100 MB con 101M, y 0 si no hay límite', peso_legible(limite_envio('101M')) === '100 MB' && limite_envio('0') === 0);
+
 /* Formulario completo */
 $campos = esquema()['preguntas']['campos'];
 $err = [];
