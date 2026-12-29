@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://autana-records.vercel.app/sitemap.xml

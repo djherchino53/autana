@@ -4,6 +4,9 @@ defined('RAIZ') || exit;
 // Descargas de canciones: cambia a true para volver a mostrar el enlace
 const DESCARGAS = false;
 
+// Dirección pública. Si cambia (por ejemplo, con un dominio propio), actualiza también robots.txt y sitemap.xml
+const SITIO = 'https://autana-records.vercel.app/';
+
 /** Secciones que tienen contenido: solo esas salen en la página y en el menú. */
 function secciones_visibles(array $c): array
 {
@@ -24,6 +27,47 @@ function ancla(string $seccion): string
     return strtr(mb_strtolower($seccion), ['é' => 'e', 'ú' => 'u', 'í' => 'i', ' ' => '-']);
 }
 
+/** Datos de la empresa y la agrupación en el formato que leen los buscadores (schema.org). */
+function datos_buscadores(array $c): string
+{
+    $contacto = $c['contacto'];
+    $empresa = [
+        '@type' => 'Organization',
+        '@id' => SITIO . '#empresa',
+        'name' => rtrim($c['inicio']['marca'], ' ,.'),
+        'legalName' => $c['general']['empresa'],
+        'url' => SITIO,
+        'logo' => SITIO . 'logo.jpg',
+        'image' => SITIO . 'img/compartir.jpg',
+        'description' => $c['general']['descripcion'],
+        'telephone' => $contacto['telefono'],
+        'email' => $contacto['correos'][0]['correo'] ?? '',
+        'address' => ['@type' => 'PostalAddress', 'addressLocality' => 'Ocumare del Tuy', 'addressRegion' => 'Miranda', 'postalCode' => '1209', 'addressCountry' => 'VE'],
+        'sameAs' => array_column($contacto['redes'], 'url'),
+    ];
+    $grafo = [
+        ['@type' => 'WebSite', '@id' => SITIO . '#sitio', 'url' => SITIO, 'name' => $empresa['name'], 'alternateName' => $c['general']['empresa'], 'inLanguage' => 'es', 'publisher' => ['@id' => $empresa['@id']]],
+        array_filter($empresa),
+    ];
+    if ($c['quienes']['integrantes']) {
+        $grafo[] = [
+            '@type' => 'MusicGroup',
+            '@id' => SITIO . '#agrupacion',
+            'name' => $c['quienes']['agrupacion'],
+            'url' => SITIO . '#quienes-somos',
+            'image' => SITIO . $c['quienes']['foto'],
+            'member' => array_map(static fn (array $x): array => [
+                '@type' => 'Person',
+                'name' => $x['nombre'],
+                'description' => $x['texto'],
+                'image' => SITIO . $x['foto'],
+            ], array_values($c['quienes']['integrantes'])),
+        ];
+    }
+    // JSON_HEX_TAG impide que un texto del panel cierre la etiqueta <script>
+    return json_encode(['@context' => 'https://schema.org', '@graph' => $grafo], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR);
+}
+
 function encabezado(array $c, string $titulo, string $descripcion, string $base = ''): void
 { ?>
 <!DOCTYPE html>
@@ -33,15 +77,29 @@ function encabezado(array $c, string $titulo, string $descripcion, string $base 
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($titulo) ?></title>
   <meta name="description" content="<?= e($descripcion) ?>">
+  <link rel="canonical" href="<?= $url = SITIO . ($base === '' ? '' : 'trayectoria.html') ?>">
+<?php if (!empty($c['general']['verificacion'])): ?>
+  <meta name="google-site-verification" content="<?= e($c['general']['verificacion']) ?>">
+<?php endif ?>
   <meta name="theme-color" content="#060707">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_VE">
   <meta property="og:title" content="<?= e($titulo) ?>">
   <meta property="og:description" content="<?= e($descripcion) ?>">
+  <meta property="og:site_name" content="<?= e(rtrim($c['inicio']['marca'], ' ,.')) ?>">
+  <meta property="og:url" content="<?= $url ?>">
+  <meta property="og:image" content="<?= SITIO ?>img/compartir.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Logo de <?= e(rtrim($c['inicio']['marca'], ' ,.')) ?>">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="img/icono.svg" type="image/svg+xml">
   <link rel="preload" href="fonts/alegreya-sans-800.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css">
   <script src="script.js" defer></script>
+<?php if ($base === ''): ?>
+  <script type="application/ld+json"><?= datos_buscadores($c) ?></script>
+<?php endif ?>
 </head>
 <!-- Página generada por el panel (admin/). Los cambios hechos a mano aquí se pierden al guardar. -->
 <body>

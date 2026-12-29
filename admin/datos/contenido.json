@@ -1,10 +1,11 @@
 {
     "general": {
         "empresa": "Autana 1107 Records, C.A.",
-        "titulo": "Autana 1107 Records, C.A. | Productora musical y de eventos",
-        "descripcion": "Autana 1107 Records, C.A. es una productora musical y de eventos de Ocumare del Tuy, Venezuela. Grabación, contratación de artistas, estudio fotográfico y videos musicales.",
-        "titulo_trayectoria": "Trayectoria de DJHERCHINO y El León | Autana 1107 Records, C.A.",
-        "descripcion_trayectoria": "La historia de Autana 1107 Records, C.A. contada por su fundador, Hernán Abreu (DJHERCHINO), y la trayectoria de Leonardo Bravo (El León)."
+        "titulo": "Autana Records | Productora musical en los Valles del Tuy",
+        "descripcion": "Autana 1107 Records, productora musical y de eventos en Ocumare del Tuy, Valles del Tuy. Graba tu música o contrata a Anthony, DJHERCHINO y El León.",
+        "titulo_trayectoria": "Anthony, DJHERCHINO y El León | Trayectoria de Autana Records",
+        "descripcion_trayectoria": "La historia de Autana Records contada por su fundador, Hernán Abreu (DJHERCHINO), junto a la trayectoria de El León (Leonardo Bravo) y Anthony, de la Agrupación Autana.",
+        "verificacion": ""
     },
     "inicio": {
         "marca": "Autana Records,",
@@ -386,7 +387,7 @@
             },
             {
                 "pregunta": "¿Dónde están?",
-                "respuesta": "En Ocumare del Tuy, estado Miranda, Venezuela."
+                "respuesta": "En Ocumare del Tuy, en los Valles del Tuy, estado Miranda, Venezuela."
             }
         ]
     },

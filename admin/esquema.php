@@ -4,7 +4,7 @@
  * guardado salen de aquí: para agregar un campo, se añade en esta lista y se
  * muestra en la plantilla correspondiente (plantillas/).
  *
- * Tipos: texto, parrafo, correo, telefono, telefonos, url, fecha, youtube, imagen, audio, lista.
+ * Tipos: texto, parrafo, correo, telefono, telefonos, url, fecha, youtube, verificacion, imagen, audio, lista.
  * Una lista puede llevar otra dentro. 'pendiente' => campo avisa en el panel si ese campo está vacío.
  * Los campos son obligatorios salvo que lleven 'opcional' => true.
  */
@@ -129,5 +129,6 @@ return [
         'descripcion'             => ['tipo' => 'parrafo', 'nombre' => 'Descripción en Google (página principal)', 'max' => 200],
         'titulo_trayectoria'      => ['tipo' => 'texto', 'nombre' => 'Título en Google (trayectoria)', 'max' => 80],
         'descripcion_trayectoria' => ['tipo' => 'parrafo', 'nombre' => 'Descripción en Google (trayectoria)', 'max' => 200],
+        'verificacion'            => ['tipo' => 'verificacion', 'nombre' => 'Código de Google Search Console', 'max' => 300, 'opcional' => true, 'ayuda' => 'En Search Console elige «Etiqueta HTML» y pega aquí la etiqueta completa. Sirve para demostrar que el sitio es tuyo.'],
     ]],
 ];

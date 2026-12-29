@@ -270,9 +270,23 @@ function validar_valor(array $campo, string $v): string
             $id = id_youtube($v) ?? throw new InvalidArgumentException('No parece un enlace de YouTube. Cópialo desde el botón Compartir del video.');
             asegurar_miniatura_video($id);
             return $id;
+        case 'verificacion':
+            return codigo_verificacion($v) ?? throw new InvalidArgumentException('No parece el código de Google. En Search Console elige «Etiqueta HTML» y copia la etiqueta completa.');
         default:
             return preg_replace('/\s+/u', ' ', $v);
     }
+}
+
+/** Código de Search Console, a partir de la etiqueta completa o del código solo. */
+function codigo_verificacion(string $v): ?string
+{
+    if (str_contains($v, '<')) {
+        if (!str_contains($v, 'google-site-verification') || !preg_match('/content\s*=\s*["\']([^"\']+)["\']/i', $v, $m)) {
+            return null;
+        }
+        $v = $m[1];
+    }
+    return preg_match('/^[\w-]{20,100}$/D', trim($v)) ? trim($v) : null;
 }
 
 function validar_telefono(string $v): string

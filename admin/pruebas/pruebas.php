@@ -248,6 +248,33 @@ for ($i = 0; $i < CODIGOS_POR_HORA; $i++) {
 prueba('envíos: tope por hora', str_contains(error_de(fn () => registrar_envio($t + 60)), 'Espera 59 min'));
 prueba('envíos: el tope termina', error_de(fn () => registrar_envio($t + 3600)) === '');
 
+/* Buscadores */
+$codigo_g = 'abcDEF_123-abcDEF_123-abcDEF_123-abcDEF_123';
+prueba('verificación: etiqueta completa', codigo_verificacion('<meta name="google-site-verification" content="' . $codigo_g . '" />') === $codigo_g);
+prueba('verificación: código solo', codigo_verificacion(" $codigo_g ") === $codigo_g);
+prueba('verificación: rechaza otra etiqueta, el archivo HTML y textos sueltos', codigo_verificacion('<meta name="description" content="' . $codigo_g . '">') === null && codigo_verificacion('google1234567890abcdef.html') === null && codigo_verificacion('hola') === null);
+$campo_v = esquema()['general']['campos']['verificacion'];
+prueba('verificación: puede quedar vacía y explica el error', validar_valor($campo_v, '') === '' && str_contains(error_de(fn () => validar_valor($campo_v, 'hola')), 'Etiqueta HTML'));
+
+$b = json_decode(file_get_contents("$proyecto/admin/datos/contenido.json"), true);
+unset($b['general']['verificacion']);
+$b['quienes']['integrantes'][0]['texto'] = 'malo </script><b>';
+$pag = generar_paginas($b);
+prueba('buscadores: sin código, o con una copia antigua, no hay etiqueta', !str_contains($pag['index.html'], 'google-site-verification'));
+prueba('buscadores: cada página tiene su dirección', str_contains($pag['index.html'], 'rel="canonical" href="' . SITIO . '"') && str_contains($pag['trayectoria.html'], 'rel="canonical" href="' . SITIO . 'trayectoria.html"'));
+preg_match('~ld\+json">(.*?)</script>~s', $pag['index.html'], $m);
+$datos = json_decode($m[1] ?? '', true);
+prueba('buscadores: los datos son válidos aunque un texto traiga etiquetas', ($datos['@graph'][2]['member'][0]['description'] ?? '') === 'malo </script><b>');
+$b['quienes']['integrantes'] = $b['contacto']['correos'] = $b['contacto']['redes'] = [];
+$b['general']['verificacion'] = $codigo_g;
+$pag = generar_paginas($b);
+preg_match('~ld\+json">(.*?)</script>~s', $pag['index.html'], $m);
+$datos = json_decode($m[1] ?? '', true);
+prueba('buscadores: sin integrantes, correos ni redes no deja datos vacíos', count($datos['@graph'] ?? []) === 2 && !isset($datos['@graph'][1]['email'], $datos['@graph'][1]['sameAs']) && !array_intersect_key($datos['@graph'][1], ['email' => 1, 'sameAs' => 1]));
+prueba('buscadores: el código sale en las dos páginas', str_contains($pag['index.html'], $codigo_g) && str_contains($pag['trayectoria.html'], $codigo_g));
+$mapa = file_get_contents("$proyecto/sitemap.xml");
+prueba('buscadores: el mapa y robots.txt usan la misma dirección', substr_count($mapa, '<loc>') === count($pag) && str_contains($mapa, '<loc>' . SITIO . '</loc>') && str_contains($mapa, '<loc>' . SITIO . 'trayectoria.html</loc>') && str_contains(file_get_contents("$proyecto/robots.txt"), 'Sitemap: ' . SITIO . 'sitemap.xml'));
+
 /* Limpieza: solo la carpeta temporal creada arriba */
 $it = new RecursiveIteratorIterator(new RecursiveDirectoryIterator(RAIZ, FilesystemIterator::SKIP_DOTS), RecursiveIteratorIterator::CHILD_FIRST);
 foreach ($it as $f) {
