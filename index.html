@@ -24,6 +24,14 @@
       <a class="marca" href="#inicio">
         <img src="logo.jpg" alt="Autana Records, ir al inicio" width="2000" height="1547">
       </a>
+      <div class="reproductor" role="region" aria-label="Reproductor de música" hidden>
+        <button class="reproductor-boton" type="button"></button>
+        <div class="reproductor-datos">
+          <p class="reproductor-titulo" aria-live="polite"></p>
+          <input class="reproductor-avance" type="range" min="0" max="100" value="0" step="1" aria-label="Avance de la canción" disabled>
+        </div>
+        <audio preload="none"></audio>
+      </div>
       <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav id="menu" class="menu" aria-label="Principal">
         <a href="#quienes-somos">Quiénes somos</a>
@@ -40,7 +48,6 @@
 
   <main id="contenido" tabindex="-1">
     <section id="inicio" class="inicio">
-      <canvas id="cumbre" class="cumbre" aria-hidden="true"></canvas>
       <div class="caras" aria-hidden="true" style="--total: 3">
         <img src="img/artistas/portada-anthony.webp" alt="" width="640" height="640" style="--turno: 0">
         <img src="img/artistas/portada-djherchino.webp" alt="" width="640" height="640" style="--turno: 1">
@@ -437,22 +444,12 @@ Somos la casa de la Agrupación Autana.</p>
     </section>
   </main>
 
-  <div class="reproductor" role="region" aria-label="Reproductor de música" hidden>
-    <div class="ancho">
-      <p class="reproductor-titulo" aria-live="polite"></p>
-      <audio controls controlslist="nodownload" preload="none"></audio>
-      <button class="reproductor-cerrar" type="button">Cerrar</button>
-    </div>
-  </div>
-
   <dialog class="visor" aria-label="Foto ampliada">
+    <button class="visor-paso anterior" type="button" data-paso="-1" aria-label="Foto anterior"></button>
     <img src="data:," alt="">
+    <button class="visor-paso siguiente" type="button" data-paso="1" aria-label="Foto siguiente" autofocus></button>
     <p class="visor-pie" aria-live="polite"></p>
-    <div class="visor-botones">
-      <button type="button" data-paso="-1">Anterior</button>
-      <button type="button" data-paso="1">Siguiente</button>
-      <button type="button" data-cerrar>Cerrar</button>
-    </div>
+    <button type="button" data-cerrar>Cerrar</button>
   </dialog>
 </body>
 </html>

@@ -170,7 +170,8 @@ prueba('logo: el nombre con coma no la repite', str_contains(generar_paginas($co
 $con_cancion = $c;
 $con_cancion['musica']['canciones'] = [['titulo' => 'Tema', 'credito' => '', 'audio' => $a, 'portada' => '']];
 $html = generar_paginas($con_cancion)['index.html'];
-prueba('música: se escucha, y la descarga depende de DESCARGAS', str_contains($html, 'data-audio="' . $a . '"') && preg_match('~<a [^>]*\bdownload\b~', $html) === (int) DESCARGAS && str_contains($html, 'nodownload') === !DESCARGAS);
+prueba('música: se escucha, y la descarga depende de DESCARGAS', str_contains($html, 'data-audio="' . $a . '"') && preg_match('~<a [^>]*\bdownload\b~', $html) === (int) DESCARGAS);
+prueba('reproductor: solo en la portada y si hay canciones', str_contains($html, 'class="reproductor"') && !str_contains(generar_paginas($con_cancion)['trayectoria.html'], 'class="reproductor"') && !str_contains(generar_paginas($c)['index.html'], 'class="reproductor"'));
 
 /* Caras de la portada */
 $c['inicio']['caras'] = [['nombre' => 'Ana', 'foto' => $ruta]];

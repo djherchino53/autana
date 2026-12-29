@@ -10,7 +10,6 @@ encabezado($c, $c['general']['titulo'], $c['general']['descripcion']);
 
   <main id="contenido" tabindex="-1">
     <section id="inicio" class="inicio">
-      <canvas id="cumbre" class="cumbre" aria-hidden="true"></canvas>
 <?php if (!empty($inicio['caras'])): ?>
       <div class="caras" aria-hidden="true" style="--total: <?= count($inicio['caras']) ?>">
 <?php foreach (array_values($inicio['caras']) as $i => $x): ?>
@@ -226,22 +225,12 @@ encabezado($c, $c['general']['titulo'], $c['general']['descripcion']);
     </section>
   </main>
 
-  <div class="reproductor" role="region" aria-label="Reproductor de música" hidden>
-    <div class="ancho">
-      <p class="reproductor-titulo" aria-live="polite"></p>
-      <audio controls<?= DESCARGAS ? '' : ' controlslist="nodownload"' ?> preload="none"></audio>
-      <button class="reproductor-cerrar" type="button">Cerrar</button>
-    </div>
-  </div>
-
   <dialog class="visor" aria-label="Foto ampliada">
+    <button class="visor-paso anterior" type="button" data-paso="-1" aria-label="Foto anterior"></button>
     <img src="data:," alt="">
+    <button class="visor-paso siguiente" type="button" data-paso="1" aria-label="Foto siguiente" autofocus></button>
     <p class="visor-pie" aria-live="polite"></p>
-    <div class="visor-botones">
-      <button type="button" data-paso="-1">Anterior</button>
-      <button type="button" data-paso="1">Siguiente</button>
-      <button type="button" data-cerrar>Cerrar</button>
-    </div>
+    <button type="button" data-cerrar>Cerrar</button>
   </dialog>
 </body>
 </html>

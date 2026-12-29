@@ -33,7 +33,10 @@
     const audio = reproductor.querySelector('audio');
     const titulo = reproductor.querySelector('.reproductor-titulo');
     const botones = Array.from(document.querySelectorAll('.tocar'));
+    const control = reproductor.querySelector('.reproductor-boton');
+    const avance = reproductor.querySelector('.reproductor-avance');
     let actual = null;
+    let ultima = null; // la que muestra el reproductor, aunque haya fallado
 
     const pintar = function () {
       botones.forEach(function (b) {
@@ -41,14 +44,31 @@
         b.classList.toggle('sonando', suena);
         b.setAttribute('aria-label', (suena ? 'Pausar ' : 'Escuchar ') + b.dataset.titulo);
       });
+      control.classList.toggle('sonando', !audio.paused);
+      control.setAttribute('aria-label', (audio.paused ? 'Escuchar ' : 'Pausar ') + (ultima ? ultima.dataset.titulo : 'música'));
     };
-    const tocar = function (b) {
+    const reloj = function (s) {
+      return Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+    };
+    const pintarAvance = function () {
+      const dura = Number.isFinite(audio.duration) ? audio.duration : 0;
+      const va = dura ? audio.currentTime / dura * 100 : 0;
+      avance.disabled = !dura;
+      avance.value = va;
+      avance.style.setProperty('--avance', va + '%');
+      avance.setAttribute('aria-valuetext', reloj(audio.currentTime) + ' de ' + reloj(dura));
+    };
+    const cargar = function (b) {
       if (b !== actual) {
-        actual = b;
+        actual = ultima = b;
         audio.src = b.dataset.audio;
       }
-      titulo.textContent = b.dataset.titulo;
+      titulo.textContent = titulo.title = b.dataset.titulo;
       reproductor.hidden = false;
+      pintar();
+    };
+    const tocar = function (b) {
+      cargar(b);
       // Si falla la carga, el aviso lo da el evento "error"
       audio.play().catch(pintar);
     };
@@ -59,6 +79,15 @@
         else tocar(b);
       });
     });
+    control.addEventListener('click', function () {
+      if (!audio.paused) audio.pause();
+      else tocar(actual || ultima || botones[0]);
+    });
+    avance.addEventListener('input', function () {
+      audio.currentTime = avance.value / 100 * audio.duration;
+      pintarAvance();
+    });
+    ['timeupdate', 'durationchange', 'emptied'].forEach(function (t) { audio.addEventListener(t, pintarAvance); });
     audio.addEventListener('play', pintar);
     audio.addEventListener('pause', pintar);
     audio.addEventListener('ended', function () {
@@ -67,16 +96,46 @@
     });
     audio.addEventListener('error', function () {
       if (!actual) return;
-      titulo.textContent = 'No se pudo cargar «' + actual.dataset.titulo + '». Revisa tu conexión y vuelve a intentarlo.';
+      titulo.textContent = 'No se pudo cargar';
+      titulo.title = 'No se pudo cargar «' + actual.dataset.titulo + '». Revisa tu conexión y vuelve a pulsar el botón.';
       actual = null; // permite reintentar la misma canción
       pintar();
     });
-    reproductor.querySelector('.reproductor-cerrar').addEventListener('click', function () {
-      const volver = actual;
-      audio.pause();
-      reproductor.hidden = true;
-      if (volver) volver.focus({ preventScroll: true });
-    });
+    /* La primera canción suena al abrir la página. Los navegadores suelen bloquear el sonido
+       hasta que la persona toca algo: en ese caso empieza con su primer clic, toque o tecla.
+       Suena una vez por visita: al volver de otra página no se repite, al recargar sí. */
+    const MARCA = 'autana-musica-inicial';
+    const gestos = ['click', 'touchend', 'keydown'];
+    const navegacion = performance.getEntriesByType('navigation')[0];
+    const recarga = !!navegacion && navegacion.type === 'reload';
+    let yaSono = false;
+    try { yaSono = !recarga && sessionStorage.getItem(MARCA) === '1'; } catch (e) { /* almacenamiento bloqueado */ }
+
+    const terminar = function () {
+      gestos.forEach(function (g) { document.removeEventListener(g, alGesto, true); });
+      try { sessionStorage.setItem(MARCA, '1'); } catch (e) { /* almacenamiento bloqueado */ }
+    };
+    const iniciar = function () {
+      cargar(botones[0]);
+      audio.play().then(terminar, pintar);
+    };
+    const alGesto = function (e) {
+      const en = e.target instanceof Element ? e.target : document.body;
+      // Si ya eligió una canción, un video o usó el reproductor, manda su elección
+      if (!audio.paused || (e.type !== 'keydown' && en.closest('.tocar, a.video, .reproductor'))) {
+        terminar();
+        return;
+      }
+      // No empieza si el clic es para salir de la página o si la tecla mueve el foco
+      if (en.closest('a[href]:not([href^="#"]), .tocar, a.video, .reproductor') || e.key === 'Tab') return;
+      iniciar();
+    };
+    if (botones.length && !yaSono) {
+      gestos.forEach(function (g) { document.addEventListener(g, alGesto, true); });
+      iniciar();
+    } else if (botones.length) {
+      cargar(botones[0]);
+    }
   }
 
   /* ---------- Videos: el reproductor de YouTube se carga solo al pulsar ---------- */
@@ -159,7 +218,7 @@
       const zona = caras[0].parentElement.getBoundingClientRect();
       const distancia = function (img) {
         const r = img.getBoundingClientRect();
-        return Math.abs(e.clientX - (r.left + r.width / 2));
+        return Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
       };
       const elegida = e.clientY > zona.bottom ? null : caras.reduce(function (a, b) { return distancia(b) < distancia(a) ? b : a; });
       caras.forEach(function (img) { img.classList.toggle('cerca', img === elegida); });
@@ -173,100 +232,4 @@
       else setTimeout(apagar, 1800);
     });
   }
-
-  /* ---------- Silueta del cerro: líneas que vibran como una cuerda ---------- */
-  const lienzo = document.getElementById('cumbre');
-  if (!lienzo) return;
-  const ctx = lienzo.getContext('2d');
-  const sinMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-  // Contorno trazado sobre logo.jpg: [x, altura], ambos de 0 a 1
-  const PERFIL = [
-    [0, 0], [.047, .075], [.065, .25], [.081, .35], [.097, .41], [.112, .52], [.128, .67],
-    [.132, .91], [.17, .97], [.206, .98], [.238, 1], [.258, .97], [.295, .95], [.373, .95],
-    [.394, .92], [.415, .8], [.431, .79], [.465, .76], [.493, .82], [.52, .83], [.53, .79],
-    [.556, .76], [.572, .71], [.603, .68], [.65, .65], [.734, .65], [.786, .62], [.833, .51],
-    [.854, .4], [.883, .23], [.896, .17], [.937, .12], [.969, .06], [1, 0]
-  ];
-  const LINEAS = 16;
-  const DURACION = 3200; // ms que tarda en apagarse la vibración
-
-  let ancho = 0;
-  let alto = 0;
-  let inicio = 0;
-  let foco = 0.5;
-  let cuadro = 0;
-
-  function altura(u) {
-    if (u <= 0 || u >= 1) return 0;
-    let i = 1;
-    while (PERFIL[i][0] < u) i++;
-    const a = PERFIL[i - 1];
-    const b = PERFIL[i];
-    return a[1] + (b[1] - a[1]) * (u - a[0]) / (b[0] - a[0]);
-  }
-
-  function dibujar(tiempo, energia) {
-    const margen = 20;
-    const base = alto * 0.68;
-    const cerroAlto = base - margen;
-    const cerroAncho = Math.min(ancho * 0.94, cerroAlto * 2.3);
-    const x0 = (ancho - cerroAncho) * 0.62;
-    const paso = (alto - base - 8) / LINEAS;
-
-    ctx.clearRect(0, 0, ancho, alto);
-    ctx.lineJoin = 'round';
-    for (let k = 0; k < LINEAS; k++) {
-      const cerca = k / LINEAS;
-      const escala = Math.pow(1 - cerca, 1.5);
-      const trazo = new Path2D();
-      for (let x = -4; x <= ancho + 4; x += 3) {
-        const distancia = (x / ancho - foco) * 3;
-        const onda = Math.sin(x * 0.045 + k * 0.7) * Math.cos(tiempo * 0.018 + k * 0.35);
-        const vibra = onda * energia * 11 * Math.exp(-distancia * distancia);
-        const y = base + k * paso - altura((x - x0) / cerroAncho) * cerroAlto * escala + vibra;
-        trazo.lineTo(x, y);
-      }
-      // Primero tapa las líneas que quedan detrás; después traza el contorno
-      const relleno = new Path2D(trazo);
-      relleno.lineTo(ancho + 8, alto + 20);
-      relleno.lineTo(-8, alto + 20);
-      ctx.fillStyle = '#060707';
-      ctx.fill(relleno);
-      ctx.strokeStyle = 'rgba(223,228,228,' + (k === 0 ? 1 : 0.6 * (1 - cerca)) + ')';
-      ctx.lineWidth = k === 0 ? 3 : 1;
-      ctx.stroke(trazo);
-    }
-  }
-
-  function animar(ahora) {
-    const t = ahora - inicio;
-    const resto = Math.max(0, 1 - t / DURACION);
-    dibujar(t, resto * resto);
-    cuadro = resto > 0 ? requestAnimationFrame(animar) : 0;
-  }
-
-  function pulsar(posicion) {
-    if (sinMovimiento.matches) return;
-    foco = posicion;
-    inicio = performance.now();
-    if (!cuadro) cuadro = requestAnimationFrame(animar);
-  }
-
-  function ajustar() {
-    const escala = Math.min(window.devicePixelRatio || 1, 2);
-    ancho = lienzo.clientWidth;
-    alto = lienzo.clientHeight;
-    lienzo.width = ancho * escala;
-    lienzo.height = alto * escala;
-    ctx.setTransform(escala, 0, 0, escala, 0, 0);
-    if (!cuadro) dibujar(0, 0);
-  }
-
-  window.addEventListener('resize', ajustar);
-  lienzo.addEventListener('pointerenter', function (e) { pulsar(e.offsetX / ancho); });
-  lienzo.addEventListener('pointerdown', function (e) { pulsar(e.offsetX / ancho); });
-
-  ajustar();
-  pulsar(0.55);
 })();

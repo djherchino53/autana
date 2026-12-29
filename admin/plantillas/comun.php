@@ -52,6 +52,16 @@ function encabezado(array $c, string $titulo, string $descripcion, string $base 
       <a class="marca" href="<?= $base ?>#inicio">
         <img src="logo.jpg" alt="<?= e(rtrim($c['inicio']['marca'], ' ,.')) ?>, ir al inicio" width="2000" height="1547">
       </a>
+<?php if ($base === '' && in_array('Música', secciones_visibles($c), true)): ?>
+      <div class="reproductor" role="region" aria-label="Reproductor de música" hidden>
+        <button class="reproductor-boton" type="button"></button>
+        <div class="reproductor-datos">
+          <p class="reproductor-titulo" aria-live="polite"></p>
+          <input class="reproductor-avance" type="range" min="0" max="100" value="0" step="1" aria-label="Avance de la canción" disabled>
+        </div>
+        <audio preload="none"></audio>
+      </div>
+<?php endif ?>
       <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav id="menu" class="menu" aria-label="Principal">
 <?php foreach (secciones_visibles($c) as $s): ?>
