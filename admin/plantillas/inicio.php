@@ -201,10 +201,10 @@ encabezado($c, $c['general']['titulo'], $c['general']['descripcion']);
           <div>
             <address>
 <?php if ($contacto['whatsapp']): ?>
-              <a href="https://wa.me/<?= solo_digitos($contacto['whatsapp']) ?><?= $contacto['whatsapp_mensaje'] ? '?text=' . rawurlencode($contacto['whatsapp_mensaje']) : '' ?>" target="_blank" rel="noopener"><span>WhatsApp</span> Enviar un mensaje</a>
+              <a href="<?= enlace_whatsapp($contacto['whatsapp'], $contacto['whatsapp_mensaje']) ?>" target="_blank" rel="noopener"><span>WhatsApp</span> Enviar un mensaje</a>
 <?php endif ?>
 <?php if ($contacto['telefono']): ?>
-              <a href="tel:+<?= solo_digitos($contacto['telefono']) ?>"><span>Teléfono</span> <?= e($contacto['telefono']) ?></a>
+              <a <?= atributos_telefono($contacto['telefono'], $contacto['whatsapp_mensaje']) ?>><span>Teléfono</span> <?= e($contacto['telefono']) ?></a>
 <?php endif ?>
 <?php foreach ($contacto['correos'] as $i => $x): ?>
               <a href="mailto:<?= e($x['correo']) ?>"><span>Correo<?= $i ? ' ' . ($i + 1) : '' ?></span> <?= e($x['correo']) ?></a>
@@ -214,7 +214,7 @@ encabezado($c, $c['general']['titulo'], $c['general']['descripcion']);
             <h3 class="subtitulo">Promotores autorizados</h3>
             <dl class="promotores">
 <?php foreach ($contacto['promotores'] as $x): ?>
-              <div><dt><?= e($x['zona']) ?></dt><dd><?= e($x['nombre']) ?>: <?= implode(', ', array_map(static fn ($t) => '<a href="tel:+' . solo_digitos($t) . '">' . e($t) . '</a>', explode(', ', $x['telefonos']))) ?></dd></div>
+              <div><dt><?= e($x['zona']) ?></dt><dd><?= e($x['nombre']) ?>: <?= implode(', ', array_map(static fn ($t) => '<a ' . atributos_telefono($t, $contacto['whatsapp_mensaje']) . '>' . e($t) . '</a>', explode(', ', $x['telefonos']))) ?></dd></div>
 <?php endforeach ?>
             </dl>
 <?php endif ?>

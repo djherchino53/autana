@@ -248,6 +248,19 @@ for ($i = 0; $i < CODIGOS_POR_HORA; $i++) {
 prueba('envíos: tope por hora', str_contains(error_de(fn () => registrar_envio($t + 60)), 'Espera 59 min'));
 prueba('envíos: el tope termina', error_de(fn () => registrar_envio($t + 3600)) === '');
 
+/* Presentación del fundador */
+$f = json_decode(file_get_contents("$proyecto/admin/datos/contenido.json"), true);
+$f['trayectoria']['texto'] = "Uno & dos\nTres";
+prueba('fundador: la presentación sale en párrafos', (bool) preg_match('~<p>Uno &amp; dos</p>\s*<p>Tres</p>\s*<div class="capitulos">~', generar_paginas($f)['trayectoria.html']));
+unset($f['trayectoria']['texto']);
+prueba('fundador: sin presentación, o con una copia antigua, no deja párrafos vacíos', (bool) preg_match('~<h2>' . preg_quote(e($f['trayectoria']['nombre']), '~') . '</h2>\s*<div class="capitulos">~', generar_paginas($f)['trayectoria.html']));
+
+/* Números de contacto */
+prueba('número: el celular abre WhatsApp con el mensaje', str_contains(atributos_telefono('+58 412-309 4409', 'Hola, ¿qué tal?'), 'href="https://wa.me/584123094409?text=Hola%2C%20%C2%BFqu%C3%A9%20tal%3F" target="_blank" rel="noopener"'));
+prueba('número: sin mensaje no deja el texto vacío', str_contains(atributos_telefono('+58 412 309 4409', ''), 'href="https://wa.me/584123094409"'));
+prueba('número: el fijo de Venezuela llama', atributos_telefono('+58 212 637 0574', 'Hola') === 'href="tel:+582126370574"');
+prueba('número: el de otro país abre WhatsApp', str_contains(atributos_telefono('+34 612 345 678', ''), 'wa.me/34612345678'));
+
 /* Buscadores */
 $codigo_g = 'abcDEF_123-abcDEF_123-abcDEF_123-abcDEF_123';
 prueba('verificación: etiqueta completa', codigo_verificacion('<meta name="google-site-verification" content="' . $codigo_g . '" />') === $codigo_g);

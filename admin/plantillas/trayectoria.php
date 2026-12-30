@@ -20,6 +20,9 @@ encabezado($c, $c['general']['titulo_trayectoria'], $c['general']['descripcion_t
         <img src="<?= e($t['foto']) ?>" alt="Retrato de <?= e($t['nombre']) ?>" <?= medidas($t['foto']) ?>>
         <div>
           <h2><?= e($t['nombre']) ?></h2>
+<?php foreach (parrafos($t['texto'] ?? '') as $p): ?>
+          <p><?= e($p) ?></p>
+<?php endforeach ?>
 <?php capitulos($t['temas']) ?>
         </div>
       </div>

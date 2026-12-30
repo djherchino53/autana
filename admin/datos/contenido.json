@@ -363,7 +363,7 @@
         "lista": [
             {
                 "pregunta": "¿Cómo contrato a la Agrupación Autana?",
-                "respuesta": "Llámanos o escríbenos con la fecha, el lugar y el tipo de evento. Las contrataciones se hacen únicamente con la dirección de Autana 1107 Records, C.A. o con los promotores autorizados que aparecen en esta página."
+                "respuesta": "Llámanos o escríbenos con la fecha, el lugar y el tipo de evento. Las contrataciones se hacen únicamente con los directivos de Autana 1107 Records, C.A. o con los promotores autorizados que aparecen en esta página."
             },
             {
                 "pregunta": "¿Quiénes integran la agrupación?",
@@ -422,18 +422,13 @@
         "promotores": [
             {
                 "zona": "Región Capital",
-                "nombre": "Jesús",
-                "telefonos": "+58 212 637 0574, +58 416 304 8896, +58 424 214 7780"
+                "nombre": "DJ Keyner",
+                "telefonos": "+58 424 270 2416"
             },
             {
-                "zona": "Valles del Tuy",
-                "nombre": "Marier",
-                "telefonos": "+58 414 810 2940"
-            },
-            {
-                "zona": "Guarenas-Guatire",
-                "nombre": "Jean",
-                "telefonos": "+58 412 705 1560"
+                "zona": "Altos Mirandinos",
+                "nombre": "Emily",
+                "telefonos": "+58 412 309 4409"
             },
             {
                 "zona": "Maracay",
@@ -448,19 +443,12 @@
         ]
     },
     "trayectoria": {
-        "titulo": "La trayectoria de Autana 1107 Records",
+        "titulo": "La trayectoria de Autana Records",
         "intro": "Contada por Hernán Abreu, DJHERCHINO, su fundador.",
         "nombre": "DJHERCHINO",
+        "texto": "Cantautor y productor musical de la productora Autana 1107 Records, C.A.",
         "foto": "img/artistas/djherchino.webp",
         "temas": [
-            {
-                "titulo": "Nacimiento",
-                "texto": "Nací en el Hospital Universitario de Caracas el 11 de julio de 1985. Mis padres son Hernán Abreu e Ingri Liendo, y soy el penúltimo de siete hermanos. Cuenta mi madre que, al momento de nacer, la enfermera dijo al verme: «¡Es un chinito!». Cuando fueron a verme mi abuela y el resto de la familia, la enfermera les preguntaba: «¿Vienen a ver al chino?». Desde ahí todos en el barrio me dicen así, y yo lo tomé como parte de mi AKA."
-            },
-            {
-                "titulo": "Crianza",
-                "texto": "Vengo de padres con muchos valores. Mi padre, un luchador social, se esforzó muchísimo desde muy temprana edad para lograr todo lo que es y todo lo que somos. Se formó en la ETI como técnico petrolero, trabajó en la UCV y hoy es profesor jubilado de esa universidad. Mi madre, con una infancia interrumpida, desde pequeña ayudaba a mi abuela a hacerse cargo de sus hermanos menores. Se formó en la UPEL y es maestra en la escuela donde me formé."
-            },
             {
                 "titulo": "¿Por qué la música?",
                 "texto": "Muchas veces me he hecho esta pregunta, y no sabría decirte. La música va más allá de lo que cualquiera pueda imaginar: es una huella que no se borra, un medio para expresar un sentimiento, es matemática, es un arte, una ciencia. Es un medio muy poderoso que se puede usar para cosas muy buenas y para otras no tan buenas.\nDesde chamo me vi influenciado por mis tíos Juan y Francisco, que al llegar a la casa agarraban aquel cuatro de mi madre y eso era canción tras canción. Mi padre ni canta ni ejecuta ningún instrumento, y mi madre tampoco. Recuerdo un día muy temprano, en la escuela, en tercer o cuarto grado: llegó el profesor Juan Bautista Ramírez con su esposa, Cecine Bello, e hicieron un casting para formar la coral infantil «José Reina». De mi salón quedamos dos; si mal no recuerdo, mi amiga Nadeida Barrios y yo. De toda la escuela éramos varios y con el tiempo quedamos pocos. Allí aprendí un poco de teoría y solfeo, y a ejecutar flauta dulce, cuatro y piano. Formé parte de la coral de la iglesia San Diego de Alcalá, donde aprendí un poco más de canto y de guitarra, gracias a mis eternos amigos Darwin Toro, Gil Álvarez y Lorvelys Bernal."
@@ -470,32 +458,16 @@
                 "texto": "Formé mi primera agrupación en el liceo «Creación Ocumare». Nos hacíamos llamar DMC, «Dios, Música y Corazón», y cantábamos baladas de Backstreet Boys, NSYNC, A.5 y Estación Central, entre otros. En sus inicios la integrábamos Gustavo Contreras, Pedro Velázquez, Joel de la Torre, Andrés Baeza y yo.\nEn julio del año 2000 surgió la idea de formar una agrupación llamada SK8, porque en ese tiempo mi amigo Pedro y yo patinábamos casi para todas partes. La integramos Pedro Velázquez, su primo Ildegar Alexander Andara y yo. Hicimos muchas presentaciones en el liceo, en fiestas de 15 años y en reuniones familiares, donde cantábamos y bailábamos canciones de la época. Muchas veces representamos al liceo en competencias de talento en Zaraza, Los Teques y San Antonio, entre otros lugares. También ingresaron Leonardo Bravo, María José Rodríguez y Luis Cerezo. El grupo se desintegró cuando comencé mis estudios en la UCV y Pedro se mudó a San Juan de los Morros a estudiar."
             },
             {
-                "titulo": "Mi primera canción",
-                "texto": "Recuerdo que duré horas intentando hacer la melodía y la batería. La empecé una noche y la terminé en la mañana del otro día. Estaba mi primo Boris Abreu, y esa mañana le escribimos la letra entre los dos. Decía algo como: «Vuelve a mi corazón»."
-            },
-            {
-                "titulo": "2006: nace la agrupación Autana",
+                "titulo": "2006: nace Autana",
                 "texto": "En la UCV participé en la Voz de Ciencias, conocí mucha gente talentosa y continué incursionando en la música. A mediados de abril de 2006 formé la agrupación Autana, integrada en sus inicios por Luigui Marchisio (voz UCV), Geannis López (finalista de «Fama, sudor y lágrimas» 2004), Ricardo Blanco y yo. Para ese entonces era una agrupación de balada. Con el tiempo se integró Isaac.\nLuego nació la propuesta de cantar reggaetón y hacer covers, y me integré a los K-CRY$, con mis primos Boris Abreu, Juan Carlos Ruiz y Carlos Díaz. Ahí debuté como productor y comencé a hacer mis propias canciones, gracias a las influencias de José Osuna, «Randel», y de mi amigo Wileiker, «DFlow». A los dos años me retiré y formé Autana Records."
-            },
-            {
-                "titulo": "2008: la primera producción",
-                "texto": "A comienzos de junio de 2008, Autana Records lanzó su primera producción, «DJHERCHINO the Master», con canciones como «Te Extraño», «Vuelve a Mí» y «Más Dulce en el Party». Aquí ya incursionaba en la grabación de voces y en la mezcla. Las horas en el estudio y las amistades con las mismas inquietudes fueron mis verdaderos maestros a la hora de elaborar cada una de estas producciones.\nAl poco tiempo le presenté el proyecto a un viejo amigo, Leonardo Bravo, y le planteé formar un dúo. Así nació HERCHINO & EL LEON, y Autana Records lanzó su segunda producción, «La Melodía Musical», con canciones como «Ven», «Necesito de Ti», «Salta Brinca», «Sedúceme» y «Muévete Lento». Varias fueron interpretadas también con Alí Almeida, conocido como Alián, y Randel colaboró en la producción."
-            },
-            {
-                "titulo": "2009: nuevos talentos",
-                "texto": "Para comienzos de 2009 surgió la necesidad de sumar nuevos talentos. Autana formó dos duetos, DJHERCHINO & EL LEON, con Leonardo Bravo (excantante de Sobre la Acera), y RAYNOW & MANGELO, y lanzó un disco promocional con temas como «Muévete Lento» y «Déjala Caer». Predominaban el reggaetón y la balada rap.\nEntre 2009 y 2010 se lanzó el disco del dueto DJHERCHINO & EL LEON, con producciones como «Tú Lo Eres Todo», «Ven», «En la Disco Perreando» y «Ven y Búscame». Participé en algunos temas de RAYNOW & MANGELO y se formó la Trilogía del Flow, de donde nacieron «Te Extraño» y los remixes de «Las Gatitas» y «Más Dulce en el Party»."
             },
             {
                 "titulo": "2010: Ls Rankiaos",
                 "texto": "A comienzos de 2010 entraron a la productora Michael, «Rankiao MM», y Brainyn, «Brian Briceño», que al poco tiempo se hicieron llamar Ls Rankiaos. Comenzamos a trabajar en un nuevo disco promocional, con temas como «Quiero Bailar», «Aún No Puedo Olvidar», «Mi Música Te Lleva» y «Contigo Quiero Estar». Participaron varios talentos venezolanos: Jey K «el Príncipe», de Tercer Género del Flow; Moisés Gil; Diego el Dragón (Amor Urbano, Medieval Records); La Bandolera «Betsy», de Guarenas; April, y mi amigo El León. Se grabó el primer videoclip, «Aún No Puedo Olvidar»."
             },
             {
-                "titulo": "2011 y 2012: «Bam Bam» y «El Regreso»",
+                "titulo": "2011 y 2012: «DJHERCHINO & EL LEON» y «El Regreso»",
                 "texto": "En 2011 decidimos retomar el dueto DJHERCHINO & EL LEON y lanzamos el promocional «Bam Bam» ft. 4to Flow, con videoclip de Giovanni Valente, de Filma Video. Nacieron también temas como «Quiero Bailar».\nA comienzos de 2012 participé como cantante invitado en «Ls Rankiaos in the Street», donde interpretamos los mejores éxitos de la productora Autana 1107 Records, C.A. Ahí nacieron el remix de «Bam Bam», «No Se Acuerda de Nah» y el merengue «Yo Sé Que Te Gusto Yo». Ese mismo año salió el álbum «El Regreso», de DJHERCHINO & EL LEON, con los mejores éxitos, colaboraciones con talentos nacionales e internacionales y nuevas producciones, entre ellas el merengue «Necesito de Ti», producido por José Orta Producciones."
-            },
-            {
-                "titulo": "2013 y 2014: bachata y nuevos proyectos",
-                "texto": "En 2013 nació «Me Enamoré», en género bachata, y el promocional «Cara Bonita», producido por Sr. Kokis. En 2014 participé con la agrupación Cerbatana, junto a Cristopher, Carlos Rengifo y Whilmer."
             },
             {
                 "titulo": "Qué me inspira",
@@ -503,38 +475,22 @@
             },
             {
                 "titulo": "Con quiénes he compartido escenario",
-                "texto": "Tony Reggae, Cerbatana, Tambor Urbano, DJ Pana, Dany Lee, Diego el Dragón, Richard Ugas, Los Príncipes del Reggaetón, Las Princesas del Pop, Ls Magister, Marcelino, La Buena Vibra, Indelebles, The Golden Boys, Las Versátiles, Baby Nando, Ls Rankiaos y DMC, entre otros."
+                "texto": "Ken Y, Chucho, Calle Ciega (el reencuentro), Hanny Kahuam, Tony Reggae, Calibu, Yorky, Los Nenes de la Casa, Los Reyes del Mambo, Cerbatana, Tambor Urbano, DJ Pana, Dany Lee, Diego el Dragón, Richard Ugas, Los Príncipes del Reggaetón, Las Princesas del Pop, Ls Magister, Marcelino, La Buena Vibra, Indelebles, The Golden Boys, Las Versátiles, Baby Nando, Ls Rankiaos, entre otros."
             }
         ],
         "personas": [
             {
                 "nombre": "El León",
-                "texto": "Leonardo Bravo, cantautor venezolano de la productora Autana 1107 Records, C.A., es amigo de infancia y compañero de estudios de Hernán Abreu. Desde muy joven mostró interés por la música y participó en festivales y eventos culturales de su localidad, su escuela y su liceo.\nDesde que formó con Hernán el dúo DJHERCHINO & EL LEON ha sido uno de los intérpretes con más constancia y perseverancia de la agrupación.\nEs una persona muy alegre y activa, muy creativa a la hora de componer y de dar ideas en el estudio.",
+                "texto": "Leonardo Bravo, cantautor venezolano de la productora Autana 1107 Records, C.A.",
                 "foto": "img/artistas/whatsapp-image-2026-12-22-at-4-24-44-pm-1-7f2d08.webp",
                 "temas": [
                     {
-                        "titulo": "Nacimiento",
-                        "texto": ""
-                    },
-                    {
-                        "titulo": "Crianza",
-                        "texto": ""
-                    },
-                    {
-                        "titulo": "¿Por qué la música?",
-                        "texto": ""
-                    },
-                    {
                         "titulo": "Las primeras agrupaciones",
-                        "texto": "LAB, SKATE y Sobre la Acera, desde la percusión y el rap, antes de formar parte de Autana Records."
-                    },
-                    {
-                        "titulo": "Mi primera canción",
-                        "texto": ""
+                        "texto": "LAB, SKATE y Sobre la Acera, desde la percusión y el rap, antes de formar parte de Autana Records.\nAmigo de infancia y compañero de estudios de Hernán Abreu. Desde muy joven mostró interés por la música y participó en festivales y eventos culturales de su localidad, su escuela y su liceo."
                     },
                     {
                         "titulo": "2006: nace la agrupación Autana",
-                        "texto": ""
+                        "texto": "Desde que formó con Hernán el dúo DJHERCHINO & EL LEON ha sido uno de los intérpretes con más constancia y perseverancia de la agrupación.\nEs una persona muy alegre y activa, muy creativa a la hora de componer y de dar ideas en el estudio."
                     },
                     {
                         "titulo": "2008: la primera producción",
@@ -553,10 +509,6 @@
                         "texto": "Participación en «Me Enamoré» y «Cara Bonita»."
                     },
                     {
-                        "titulo": "Qué me inspira",
-                        "texto": ""
-                    },
-                    {
                         "titulo": "Con quiénes he compartido escenario",
                         "texto": "Fernando Pineda, Danny Lee, Jean Franco y Cliver, y agrupaciones como Calle Ciega, Zona 7 e Hijos de la Calle."
                     }
@@ -564,40 +516,20 @@
             },
             {
                 "nombre": "Anthony",
-                "texto": "Integrante de la agrupación. Canta en «Aún No Puedo Olvidar».",
+                "texto": "Andrés Baeza, cantante desde muy temprana edad e integrante de la agrupación. Canta en «Aún No Puedo Olvidar».",
                 "foto": "img/artistas/whatsapp-image-2026-12-22-at-1-57-12-pm-1-18b657.webp",
                 "temas": [
                     {
-                        "titulo": "Nacimiento",
-                        "texto": ""
-                    },
-                    {
-                        "titulo": "Crianza",
-                        "texto": ""
-                    },
-                    {
                         "titulo": "¿Por qué la música?",
-                        "texto": ""
+                        "texto": "Desde joven ha tenido pasión por la música. Se ha destacado en agrupaciones vocales y boy bands, y ha participado en coros de iglesia, entre otros."
                     },
                     {
                         "titulo": "Las primeras agrupaciones",
-                        "texto": ""
-                    },
-                    {
-                        "titulo": "Mi primera canción",
-                        "texto": ""
+                        "texto": "Sus inicios musicales fueron a temprana edad. Estando en el liceo, comenzó con la agrupación Y2K, donde fue una de las voces principales.\nFormó parte de Cerbatana SISKY, agrupación a la que perteneció por varios años.\nFue parte de Calle C, con su creador, Fernando Pineda.\nTrabajó con Deibys Bravo, incursionando en el género de la salsa.\nPerteneció al reencuentro de Cerbatana en 2003 y 2004.\nInició como solista en el género de la salsa, conocido como ANDREI, y se destacó por su voz dulce."
                     },
                     {
                         "titulo": "2006: nace la agrupación Autana",
-                        "texto": ""
-                    },
-                    {
-                        "titulo": "2008: la primera producción",
-                        "texto": ""
-                    },
-                    {
-                        "titulo": "Qué me inspira",
-                        "texto": ""
+                        "texto": "Siempre fue colaborador en temas de Autana Records, caracterizado por sus armonías en temas románticos de balada, bachata y merengue latino."
                     },
                     {
                         "titulo": "Con quiénes he compartido escenario",

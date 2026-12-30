@@ -130,6 +130,20 @@ function encabezado(array $c, string $titulo, string $descripcion, string $base 
   </header>
 <?php }
 
+function enlace_whatsapp(string $telefono, string $mensaje): string
+{
+    return 'https://wa.me/' . solo_digitos($telefono) . ($mensaje === '' ? '' : '?text=' . rawurlencode($mensaje));
+}
+
+/** Atributos del enlace de un número: abre WhatsApp, o llama si es un fijo de Venezuela (+58 2…), que no lo tiene. */
+function atributos_telefono(string $telefono, string $mensaje): string
+{
+    if (str_starts_with(solo_digitos($telefono), '582')) {
+        return 'href="tel:+' . solo_digitos($telefono) . '"';
+    }
+    return 'href="' . enlace_whatsapp($telefono, $mensaje) . '" target="_blank" rel="noopener" title="Escribir por WhatsApp"';
+}
+
 function pie_pagina(array $c, string $enlace, string $texto): void
 { ?>
         <footer class="ancho pie">

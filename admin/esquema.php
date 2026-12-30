@@ -101,13 +101,14 @@ return [
         'promotores' => ['tipo' => 'lista', 'nombre' => 'Promotores autorizados', 'agregar' => 'Agregar promotor', 'campos' => [
             'zona'      => ['tipo' => 'texto', 'nombre' => 'Zona'],
             'nombre'    => ['tipo' => 'texto', 'nombre' => 'Nombre'],
-            'telefonos' => ['tipo' => 'telefonos', 'nombre' => 'Teléfonos', 'ayuda' => 'Con código de país. Si son varios, sepáralos con comas.'],
+            'telefonos' => ['tipo' => 'telefonos', 'nombre' => 'Teléfonos', 'ayuda' => 'Con código de país. Si son varios, sepáralos con comas. Al tocarlos se abre WhatsApp, salvo los fijos (+58 2…), que llaman.'],
         ]],
     ]],
     'trayectoria' => ['nombre' => 'Trayectoria', 'campos' => [
         'titulo' => ['tipo' => 'texto', 'nombre' => 'Título de la página'],
         'intro'  => ['tipo' => 'parrafo', 'nombre' => 'Texto de entrada', 'opcional' => true, 'max' => 300],
         'nombre' => ['tipo' => 'texto', 'nombre' => 'Nombre del fundador'],
+        'texto'  => ['tipo' => 'parrafo', 'nombre' => 'Presentación del fundador', 'opcional' => true, 'ayuda' => 'Cada línea nueva es un párrafo.'],
         'foto'   => ['tipo' => 'imagen', 'nombre' => 'Foto del fundador', 'carpeta' => 'artistas', 'ancho' => 1000],
         'temas'  => ['tipo' => 'lista', 'nombre' => 'Capítulos de su historia', 'agregar' => 'Agregar capítulo', 'campos' => [
             'titulo' => ['tipo' => 'texto', 'nombre' => 'Título'],
