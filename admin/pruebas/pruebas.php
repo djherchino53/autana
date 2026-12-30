@@ -255,6 +255,18 @@ prueba('fundador: la presentación sale en párrafos', (bool) preg_match('~<p>Un
 unset($f['trayectoria']['texto']);
 prueba('fundador: sin presentación, o con una copia antigua, no deja párrafos vacíos', (bool) preg_match('~<h2>' . preg_quote(e($f['trayectoria']['nombre']), '~') . '</h2>\s*<div class="capitulos">~', generar_paginas($f)['trayectoria.html']));
 
+/* Fotos que rotan en la trayectoria */
+$foto_r = ['nombre' => 'Ana', 'foto' => $ruta];
+$f['trayectoria']['fotos'] = [3 => $foto_r, 5 => $foto_r];
+$html = generar_paginas($f)['trayectoria.html'];
+prueba('banner: solo la primera foto empieza visible y se puede pausar', substr_count($html, '<img class="activa"') === 1 && substr_count($html, 'fetchpriority="low"') === 1 && str_contains($html, 'rotativas-pausa'));
+$f['trayectoria']['fotos'] = [$foto_r];
+$html = generar_paginas($f)['trayectoria.html'];
+prueba('banner: con una sola foto no hay botón', str_contains($html, 'class="rotativas"') && !str_contains($html, 'rotativas-pausa'));
+unset($f['trayectoria']['fotos']);
+$html = generar_paginas($f)['trayectoria.html'];
+prueba('banner: sin fotos, o con una copia antigua, queda el título solo', str_contains($html, 'class="portada-interna"') && !str_contains($html, 'rotativas'));
+
 /* Números de contacto */
 prueba('número: el celular abre WhatsApp con el mensaje', str_contains(atributos_telefono('+58 412-309 4409', 'Hola, ¿qué tal?'), 'href="https://wa.me/584123094409?text=Hola%2C%20%C2%BFqu%C3%A9%20tal%3F" target="_blank" rel="noopener"'));
 prueba('número: sin mensaje no deja el texto vacío', str_contains(atributos_telefono('+58 412 309 4409', ''), 'href="https://wa.me/584123094409"'));

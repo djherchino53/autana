@@ -210,6 +210,39 @@
     });
   }
 
+  /* ---------- Fotos que rotan en el banner de la trayectoria ---------- */
+  const pausa = document.querySelector('.rotativas-pausa');
+  if (pausa) {
+    const fotos = Array.from(document.querySelectorAll('.rotativas img'));
+    let actual = 0;
+    let reloj = null;
+    const avanzar = function () {
+      // Se salta la foto que no haya cargado, para no dejar el banner vacío
+      for (let paso = 1; paso < fotos.length; paso++) {
+        const i = (actual + paso) % fotos.length;
+        if (fotos[i].complete && fotos[i].naturalWidth) {
+          fotos[actual].classList.remove('activa');
+          fotos[i].classList.add('activa');
+          actual = i;
+          return;
+        }
+      }
+    };
+    const rotar = function (activo) {
+      clearInterval(reloj);
+      reloj = activo ? setInterval(avanzar, 6000) : null;
+      pausa.classList.toggle('pausada', !activo);
+      pausa.setAttribute('aria-label', activo ? 'Pausar las fotos' : 'Rotar las fotos');
+    };
+    pausa.addEventListener('click', function () {
+      const activo = !reloj;
+      if (activo) avanzar();
+      rotar(activo);
+    });
+    pausa.hidden = false;
+    rotar(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+  }
+
   /* ---------- Caras de la portada: se enciende la que está bajo el mouse o el dedo ---------- */
   const caras = Array.from(document.querySelectorAll('.caras img'));
   if (caras.length) {

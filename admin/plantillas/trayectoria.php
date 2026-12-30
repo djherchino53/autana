@@ -2,11 +2,22 @@
 defined('RAIZ') || exit;
 
 $t = $c['trayectoria'];
+$fotos = array_values($t['fotos'] ?? []);
 encabezado($c, $c['general']['titulo_trayectoria'], $c['general']['descripcion_trayectoria'], 'index.html');
 ?>
 
   <main id="contenido" tabindex="-1">
-    <div id="inicio" class="portada-interna">
+    <div id="inicio" class="portada-interna<?= $fotos ? ' con-fotos' : '' ?>">
+<?php if ($fotos): ?>
+      <div class="rotativas" aria-hidden="true">
+<?php foreach ($fotos as $i => $x): ?>
+        <img<?= $i ? '' : ' class="activa"' ?> src="<?= e($x['foto']) ?>" alt="" <?= medidas($x['foto']) ?><?= $i ? ' fetchpriority="low"' : '' ?>>
+<?php endforeach ?>
+      </div>
+<?php endif ?>
+<?php if (count($fotos) > 1): ?>
+      <button class="rotativas-pausa" type="button" aria-label="Pausar las fotos" hidden></button>
+<?php endif ?>
       <div class="ancho">
         <h1><?= e($t['titulo']) ?></h1>
 <?php if ($t['intro']): ?>

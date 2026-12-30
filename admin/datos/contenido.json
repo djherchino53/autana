@@ -445,6 +445,28 @@
     "trayectoria": {
         "titulo": "La trayectoria de Autana Records",
         "intro": "Contada por Hernán Abreu, DJHERCHINO, su fundador.",
+        "fotos": [
+            {
+                "nombre": "DJHERCHINO",
+                "foto": "img/galeria/whatsapp-image-2026-12-22-at-1-48-13-pm-6472b7.webp"
+            },
+            {
+                "nombre": "El León",
+                "foto": "img/galeria/whatsapp-image-2026-12-22-at-12-02-03-pm-18b79e.webp"
+            },
+            {
+                "nombre": "Anthony",
+                "foto": "img/galeria/whatsapp-image-2026-12-22-at-1-57-12-pm-1-92717b.webp"
+            },
+            {
+                "nombre": "En concierto",
+                "foto": "img/galeria/save-20241225-200643-947397.webp"
+            },
+            {
+                "nombre": "Show en tarima",
+                "foto": "img/galeria/whatsapp-image-2026-12-22-at-1-44-49-pm-db2931.webp"
+            }
+        ],
         "nombre": "DJHERCHINO",
         "texto": "Cantautor y productor musical de la productora Autana 1107 Records, C.A.",
         "foto": "img/artistas/djherchino.webp",

@@ -107,6 +107,10 @@ return [
     'trayectoria' => ['nombre' => 'Trayectoria', 'campos' => [
         'titulo' => ['tipo' => 'texto', 'nombre' => 'Título de la página'],
         'intro'  => ['tipo' => 'parrafo', 'nombre' => 'Texto de entrada', 'opcional' => true, 'max' => 300],
+        'fotos'  => ['tipo' => 'lista', 'nombre' => 'Fotos que rotan en el banner', 'agregar' => 'Agregar foto', 'ayuda' => 'Cambian solas cada 6 segundos, en este orden. Quedan mejor entre 3 y 6, de fondo oscuro y con la cara en la mitad de arriba.', 'campos' => [
+            'nombre' => ['tipo' => 'texto', 'nombre' => 'Quién sale (solo se ve en este panel)'],
+            'foto'   => ['tipo' => 'imagen', 'nombre' => 'Foto', 'carpeta' => 'artistas', 'ancho' => 1600],
+        ]],
         'nombre' => ['tipo' => 'texto', 'nombre' => 'Nombre del fundador'],
         'texto'  => ['tipo' => 'parrafo', 'nombre' => 'Presentación del fundador', 'opcional' => true, 'ayuda' => 'Cada línea nueva es un párrafo.'],
         'foto'   => ['tipo' => 'imagen', 'nombre' => 'Foto del fundador', 'carpeta' => 'artistas', 'ancho' => 1000],

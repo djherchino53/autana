@@ -123,7 +123,7 @@ function encabezado(array $c, string $titulo, string $descripcion, string $base 
       <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav id="menu" class="menu" aria-label="Principal">
 <?php foreach (secciones_visibles($c) as $s): ?>
-        <a href="<?= $base ?>#<?= ancla($s) ?>"><?= $s ?></a>
+        <a href="<?= $base ?>#<?= ancla($s) ?>" data-texto="<?= $s ?>"><?= $s ?></a>
 <?php endforeach ?>
       </nav>
     </div>

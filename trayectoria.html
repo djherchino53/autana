@@ -34,20 +34,28 @@
       </a>
       <button class="menu-boton" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
       <nav id="menu" class="menu" aria-label="Principal">
-        <a href="index.html#quienes-somos">Quiénes somos</a>
-        <a href="index.html#musica">Música</a>
-        <a href="index.html#servicios">Servicios</a>
-        <a href="index.html#videos">Videos</a>
-        <a href="index.html#shows">Shows</a>
-        <a href="index.html#galeria">Galería</a>
-        <a href="index.html#preguntas">Preguntas</a>
-        <a href="index.html#contacto">Contacto</a>
+        <a href="index.html#quienes-somos" data-texto="Quiénes somos">Quiénes somos</a>
+        <a href="index.html#musica" data-texto="Música">Música</a>
+        <a href="index.html#servicios" data-texto="Servicios">Servicios</a>
+        <a href="index.html#videos" data-texto="Videos">Videos</a>
+        <a href="index.html#shows" data-texto="Shows">Shows</a>
+        <a href="index.html#galeria" data-texto="Galería">Galería</a>
+        <a href="index.html#preguntas" data-texto="Preguntas">Preguntas</a>
+        <a href="index.html#contacto" data-texto="Contacto">Contacto</a>
       </nav>
     </div>
   </header>
 
   <main id="contenido" tabindex="-1">
-    <div id="inicio" class="portada-interna">
+    <div id="inicio" class="portada-interna con-fotos">
+      <div class="rotativas" aria-hidden="true">
+        <img class="activa" src="img/galeria/whatsapp-image-2026-12-22-at-1-48-13-pm-6472b7.webp" alt="" width="1080" height="1080">
+        <img src="img/galeria/whatsapp-image-2026-12-22-at-12-02-03-pm-18b79e.webp" alt="" width="864" height="1152" fetchpriority="low">
+        <img src="img/galeria/whatsapp-image-2026-12-22-at-1-57-12-pm-1-92717b.webp" alt="" width="576" height="605" fetchpriority="low">
+        <img src="img/galeria/save-20241225-200643-947397.webp" alt="" width="1600" height="1069" fetchpriority="low">
+        <img src="img/galeria/whatsapp-image-2026-12-22-at-1-44-49-pm-db2931.webp" alt="" width="920" height="920" fetchpriority="low">
+      </div>
+      <button class="rotativas-pausa" type="button" aria-label="Pausar las fotos" hidden></button>
       <div class="ancho">
         <h1>La trayectoria de Autana Records</h1>
         <p>Contada por Hernán Abreu, DJHERCHINO, su fundador.</p>
